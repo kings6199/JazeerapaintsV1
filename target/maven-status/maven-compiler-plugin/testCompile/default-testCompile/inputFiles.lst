@@ -1,0 +1,11 @@
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/pageObjects/AccountRegistrationPage.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/pageObjects/BasePage.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/pageObjects/HomePage.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/pageObjects/LandingPage.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testBase/BaseClass.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC01_LogIn_Test.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC02_LoginDDT.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/SignUpTest.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/utilities/DataProviders.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/utilities/ExcelUtility.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/utilities/ExtentReportManager.java
