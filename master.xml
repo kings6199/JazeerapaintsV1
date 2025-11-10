@@ -11,8 +11,15 @@
   	<parameter name="browser" value="chrome"></parameter>
     <classes>
      <!-- <class name="testCases.SignUpTest"/> -->
-    <class name="testCases.JazeeraTC01_LogIn_Test"/> 
-     <!--  <class name="testCases.JazeeraTC02_LoginDDT"/> -->
+   <!--  <class name="testCases.JazeeraTC01_LogIn_Test"/> -->
+     
+ <!-- <class name="testCases.JazeeraTC004_Order_grouped_product"/> -->
+    <!--   <class name="testCases.JazeeraTC005_Order_Tool_Product"/> -->
+     
+     <!--  <class name="testCases.JazeeraTC006_Order_Painter_Visit"/> -->
+    
+       <class name="testCases.JazeeraTC007_Mix_Product_order"/> 
+     
     </classes>
   </test> <!-- Test -->
 

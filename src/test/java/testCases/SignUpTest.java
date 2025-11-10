@@ -22,11 +22,11 @@ public class SignUpTest extends BaseClass{
 	@Test
 	public void verifySignUp() {
 		
-	LandingPage lp = new LandingPage(driver);
+	LandingPage lp = new LandingPage(driver,p);
 	lp.EveryoneHomeClick();
 	lp.clickAcceptCoockie();
 	
-	HomePage hp = new HomePage(driver);
+	HomePage hp = new HomePage(driver,p);
 	
 	hp.clickSignIn();
 	hp.clickCreateAcc();

@@ -1,17 +1,22 @@
 package pageObjects;
 
 import java.time.Duration;
+import java.util.List;
+import java.util.Properties;
 
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class HomePage extends BasePage {
 
-	public HomePage(WebDriver driver) {
-		super(driver);
+	public HomePage(WebDriver driver, Properties p) {
+		super(driver, p);
 		// TODO Auto-generated constructor stub
 	}
 	@FindBy(className= "mt_signin")
@@ -36,12 +41,17 @@ public class HomePage extends BasePage {
 	WebElement otpSubmit;
 	@FindBy(css=(".newuser-success"))
 	WebElement txtSignUpSuccessMessage;
-	@FindBy(xpath=("//button[@class='check-password-login-btn pop-bnt action primary']//span[contains(text(),'Continue')]"))
+	@FindBy(xpath=("//button[@class='check-password-login-btn pop-bnt action primary']"))
 	WebElement btnContiniue;
+	//
+	////button[@class='check-password-login-btn pop-bnt action primary']//span[contains(text(),'Continue')]
 	@FindBy(xpath="//input[@id='logpassword']")
 	WebElement txtlogPassword;
 	@FindBy(xpath="//button[@type='button']//span[contains(text(),'Sign In')]")
 	WebElement btnLogin;
+	
+	@FindBy(xpath="//button[@class='password-login-btn pop-bnt action primary']//span[contains(text(),'تسجيل الدخول')]")
+	WebElement btnLoginAr;
 	@FindBy(className="err-msg")
 	WebElement loginValidationMsgText;
 	@FindBy(className=("logged-in"))
@@ -50,6 +60,136 @@ public class HomePage extends BasePage {
 	WebElement userDropdown;
 	@FindBy(className=("user_logout"))
 	WebElement btnLogout;
+	
+	@FindBy(xpath="//div[contains(text(),'Book Painter Visit for free')]")
+	WebElement painterlinkInBlock;
+	@FindBy(xpath="//div[contains(text(),'زيارة فني الدِهان')]")
+	WebElement painterlinkInBlockAr;
+	
+	@FindBy(xpath="//span[normalize-space()='Interior']")
+	WebElement ChkInteriorInPainterForm;
+	@FindBy(xpath="//span[normalize-space()='داخلي']")
+	WebElement ChkInteriorInPainterFormAr;
+	
+	@FindBy(id="pickVisitDate")
+	WebElement btnPainterPickVisitDate;
+	
+	@FindBy(id="nextBtn")
+	WebElement btnPainterFormNextMonth;
+	
+	@FindBy(css="tbody tr:nth-child(1) td:nth-child(3)")
+	WebElement btnPainterFormDate;
+	
+	@FindBy(id="submitBtn")
+	WebElement btnPainterFormAddToCart;
+	
+	@FindBy(className=("continue"))
+	WebElement btnPainterFormContinue;
+	
+	
+	
+	
+	@FindBy(xpath="//a[@href='https://mcstaging.jazeerapaints.com/sa_en/products'][normalize-space()='Products']")
+	WebElement menuProducts;
+	
+	@FindBy(xpath="//a[@href='https://mcstaging.jazeerapaints.com/sa_ar/products'][contains(text(),'المنتجات')]")
+	WebElement menuProductsAr;
+	@FindBy(xpath="//span[normalize-space()='Tools']")
+	WebElement menuTools;
+	
+	@FindBy(xpath="//span[normalize-space()='الأدوات']")
+	WebElement menuToolsAr;
+	@FindBy(xpath="//span[normalize-space()='Interior Walls Paints']")
+	WebElement menuInteriorProducts;
+	
+	@FindBy(xpath="//span[contains(text(),'دهانات الجدران الداخلية')]")
+	WebElement menuInteriorProductsAr;
+	
+	@FindBy(xpath="//span[normalize-space()='GREEN SILK']")
+	WebElement greenSilkLocator;
+	
+	@FindBy(id="product-item-info_9846")
+	WebElement greenSilkLocatorAr;
+	@FindBy(xpath="//div[@class='size-qty-product']")
+	WebElement lnkSizeQuantity;
+	
+	@FindBy(className ="sq-product-add-to-cart")
+	List<WebElement> sizeButtons;
+	
+	
+	
+	@FindBy(id="size-done-button")
+	WebElement sizePopupDoneBtn;
+	//span[normalize-space()='Add to Cart']
+	@FindBy(id="product-addtocart-button")
+	WebElement groupedProductAddToCartBtn;
+	
+
+	
+	
+	
+	
+	
+	@FindBy(xpath="(//button[@title='Add to Cart'])[1]")
+	WebElement btnAddToCartFirstProduct;
+	
+			
+			@FindBy(xpath="(//button[@title='أضف إلى السلة'])[1]")
+			WebElement btnAddToCartFirstProductAr;
+	@FindBy(xpath="//a[@class='action showcart']")
+	WebElement btnMenuCart;
+	@FindBy(xpath="//span[normalize-space()='View and Edit Cart']")
+	WebElement btnMenuViewcart;
+	@FindBy(xpath="//span[normalize-space()='عرض وتعديل السلة']")
+	WebElement btnMenuViewcartAr;
+	@FindBy(xpath="(//span[normalize-space()='Checkout'])[1]")
+	WebElement btnCheckoutInCart;
+	
+	@FindBy(xpath="//button[@title='الدفع']")
+	WebElement btnCheckoutInCartAr;
+	@FindBy(xpath="//span[normalize-space()='Proceed to Payment']")
+	WebElement btnProceedPayment;
+	
+	@FindBy(xpath="//span[contains(text(),'المتابعة للدفع')]")
+	WebElement btnProceedPaymentAr;
+	
+	@FindBy(id="tabby_installments")
+	WebElement lnkTabbyPayment;
+	
+	@FindBy(xpath="(//span[contains(text(),'Place Order')])[2]")
+	WebElement btnPlaceOrder;
+	
+			
+	@FindBy(xpath="(//span[contains(text(),'ادفع الآن')])[2]")
+	WebElement btnPlaceOrderAr;
+	
+	@FindBy(xpath="//input[@placeholder='Phone number']")
+	WebElement txtTabbyNumber;
+	
+	@FindBy(xpath="//input[@placeholder='رقم الهاتف']")
+	WebElement txtTabbyNumberAr;
+	
+	@FindBy(xpath="//button[@role='button']")
+	WebElement btnTabbyNumberContinue;
+	
+	@FindBy(xpath="//input[@placeholder='Email']")
+	WebElement txtTabbyEmail;
+	
+	@FindBy(xpath="//input[@placeholder='الإيميل']")
+	WebElement txtTabbyEmailAr;
+	
+	@FindBy(xpath="//input[@name='otp-code']")
+	WebElement txtTabbyOTP;
+	
+	@FindBy(xpath="//input[@type='checkbox']")
+	WebElement ChkTabbyCondition;
+	
+	@FindBy(xpath="//strong[@class='order-number']")
+	WebElement orderNumberInThankPage;
+	
+	
+	
+	
 	
 	
 	
@@ -112,8 +252,10 @@ public class HomePage extends BasePage {
 		
 	}
 	public void clickLogIn() {
-		waitForClickable(btnLogin);
-		btnLogin.click();
+		
+		WebElement loginBtn = selectLangElement(btnLogin, btnLoginAr);
+		waitForClickable(loginBtn);
+		loginBtn.click();
 		
 		
 		
@@ -221,11 +363,239 @@ public class HomePage extends BasePage {
 	    }
 	}
 //	
+	public void hoverOnProductsMenu() {
+		
+		WebElement menuProductslink = selectLangElement(menuProducts, menuProductsAr);
+		
+		Actions actions = new Actions(driver);
+		actions.moveToElement(menuProductslink).perform();
+	}
+	
+	public void clickMenuTools() {
+		
+		WebElement toolsMenu = selectLangElement(menuTools, menuToolsAr);
+		
+		waitForClickable(toolsMenu);
+		toolsMenu.click();
+		
+	}
+	
+public void clickMenuInterior() {
+	WebElement interiorMenu = selectLangElement(menuInteriorProducts, menuInteriorProductsAr);
+	WebElement refgreenSilkLocator = selectLangElement(greenSilkLocator, greenSilkLocatorAr);
+		
+		waitForClickable(interiorMenu);
+		interiorMenu.click();
+		waitForClickable(refgreenSilkLocator);
+		
+	}
+	
+	
+
+	public void clickFirstAddToCartTool() {
+		WebElement btnAddToCartFirst = selectLangElement(btnAddToCartFirstProduct, btnAddToCartFirstProductAr);
+		waitForClickable(btnAddToCartFirst);
+		btnAddToCartFirst.click();
+		waitForClickable(btnMenuCart);
+	}
+	
+	
+	public void clickGroupedAddToCartButton() {
+		waitForClickable(groupedProductAddToCartBtn);
+		scrollIntoView(groupedProductAddToCartBtn);
+		waitFixedDuration(5);
+		
+		
+		
+		groupedProductAddToCartBtn.click();
+		waitForClickable(btnMenuCart);
+	}
+	
+	public void clickGreenSilk() {
+		//waitFixedDuration(5);
+		//scrollIntoView(greenSilkLocator);
+		WebElement refgreenSilkLocator = selectLangElement(greenSilkLocator, greenSilkLocatorAr);
+		waitForClickable(refgreenSilkLocator);
+		refgreenSilkLocator.click();
+		System.out.println("clicked on product");
+		
+	}
+	public void clickSizeOption() {
+		waitFixedDuration(5);
+		waitForClickable(lnkSizeQuantity);
+		lnkSizeQuantity.click();
+		
+	}
+	
+	public void slectSizes() {
+		waitFixedDuration(5);
+		
+		waitForClickable(sizeButtons.get(0));
+		
+		sizeButtons.get(0).click();
+		//sizeButtons.get(1).click();
+		
+	}
+	
+	
+	public void clickSizepopupDoneBtn() {
+		waitFixedDuration(5);
+		waitForClickable(sizePopupDoneBtn);
+		sizePopupDoneBtn.click();
+		
+	}
 	
 	
 	
+	public void clickMenuCart() {
+		
+		scrollIntoView(btnMenuCart);
+		waitFixedDuration(5);
+		waitForClickable(btnMenuCart);
+		btnMenuCart.click();
+	}
+	public void clickMenuViewCart()
+	{
+		WebElement btnAddToCartFirstTool = selectLangElement(btnMenuViewcart, btnMenuViewcartAr);
+		waitFixedDuration(5);
+		btnAddToCartFirstTool.click();
+	}
+	public void clickCheckoutOnCart() {
+		WebElement refbtnCheckoutOnCart = selectLangElement(btnCheckoutInCart, btnCheckoutInCartAr);
+		waitFixedDuration(5);
+		waitForClickable(refbtnCheckoutOnCart);
+		refbtnCheckoutOnCart.click();
+	}
+	public void clickProceedPayment() {
+		WebElement refbtnProceedPayment = selectLangElement(btnProceedPayment, btnProceedPaymentAr);
+		waitFixedDuration(5);
+		scrollIntoView(refbtnProceedPayment);
+		waitForClickable(refbtnProceedPayment);
+		waitFixedDuration(3);
+		refbtnProceedPayment.click();
+	
+	}
 	
 	
+	public void selectTabbyPayment() {
+		
+		waitFixedDuration(3);
+		lnkTabbyPayment.click();
+		waitFixedDuration(3);
+		
+	}
+	
+public void clickPlaceOrder() {
+	
+	WebElement refbtnPlaceOrder = selectLangElement(btnPlaceOrder, btnPlaceOrderAr);
+		
+		waitFixedDuration(3);
+		refbtnPlaceOrder.click();
+		waitFixedDuration(5);
+		
+	}
+
+	public void enterTabbyMobileNumber(String mob) {
+		WebElement reftxtTabbyNumber = selectLangElement(txtTabbyNumber, txtTabbyNumberAr);
+	waitFixedDuration(5);
+	
+	reftxtTabbyNumber.sendKeys(mob);
+	
+	
+	}
+	
+	
+	
+	public void clickTabbyNumberContinue() {
+		waitFixedDuration(3);
+		btnTabbyNumberContinue.click();
+		waitFixedDuration(3);
+		
+		
+	}
+	public void enterTabbyEmail(String email) {
+		WebElement reftxtTabbyEmail = selectLangElement(txtTabbyEmail, txtTabbyEmailAr);
+		waitFixedDuration(3);
+		reftxtTabbyEmail.click();
+		waitFixedDuration(3);
+		reftxtTabbyEmail.clear();
+		reftxtTabbyEmail.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+		reftxtTabbyEmail.sendKeys(Keys.DELETE);
+		
+	    ((JavascriptExecutor) driver).executeScript("arguments[0].value='';", reftxtTabbyEmail);
+		waitFixedDuration(3);
+		reftxtTabbyEmail.sendKeys(email);
+		
+		
+		}
+	
+	public void enterTabbyOTP(String otp) {
+		waitFixedDuration(3);
+		
+		txtTabbyOTP.sendKeys(otp);
+		
+		
+		}
+	public void clickTabbyCheckbox() {
+			waitFixedDuration(3);
+			ChkTabbyCondition.click();
+					
+			
+		}
+	public void showOrderNumberOnThankPage() {
+		
+		waitFixedDuration(3);
+		
+		System.out.println(orderNumberInThankPage.getText());
+	}
+	
+	public void clickPainterOnHomePage() {
+		WebElement refvar = selectLangElement(painterlinkInBlock, painterlinkInBlockAr);
+		waitFixedDuration(3);
+		scrollIntoView(refvar);
+		waitForClickable(refvar);
+		waitFixedDuration(3);
+		refvar.click();
+		
+	}
+	public void clickInteriorInPainterForm() {
+		WebElement refvar = selectLangElement(ChkInteriorInPainterForm, ChkInteriorInPainterFormAr);
+		waitFixedDuration(3);
+		scrollIntoView(refvar);
+		waitForClickable(refvar);
+		waitFixedDuration(3);
+		refvar.click();
+		
+		
+	}
+	public void clickPainterVisitDateButton() {
+		waitFixedDuration(3);
+		btnPainterPickVisitDate.click();
+		
+	}
+	public void clickNextMonthInPainterForm() {
+		waitFixedDuration(3);
+		btnPainterFormNextMonth.click();
+		
+	}
+	public void SelectDateInPainterForm() {
+		waitFixedDuration(3);
+		btnPainterFormDate.click();
+		
+	}
+	public void ClickPainterAddToCartButton() {
+		waitFixedDuration(3);
+		scrollIntoView(btnPainterFormAddToCart);
+		waitForClickable(btnPainterFormAddToCart);
+		waitFixedDuration(3);
+		btnPainterFormAddToCart.click();
+		
+	}
+	public void ClickPainterContinueButton() {
+		waitFixedDuration(3);
+		btnPainterFormContinue.click();
+		
+	}
 	
 	
 	

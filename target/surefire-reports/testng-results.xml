@@ -2,12 +2,12 @@
 <testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-10-27T15:39:41 IST" name="Suite" finished-at="2025-10-27T15:40:42 IST" duration-ms="61422">
+  <suite started-at="2025-11-10T14:35:30 IST" name="Suite" finished-at="2025-11-10T14:40:07 IST" duration-ms="277070">
     <groups>
     </groups>
-    <test started-at="2025-10-27T15:39:41 IST" name="TestChrome" finished-at="2025-10-27T15:40:42 IST" duration-ms="61422">
-      <class name="testCases.JazeeraTC01_LogIn_Test">
-        <test-method is-config="true" signature="setup(java.lang.String,java.lang.String)[pri:0, instance:testCases.JazeeraTC01_LogIn_Test@60129b9a]" started-at="2025-10-27T15:39:42 IST" name="setup" finished-at="2025-10-27T15:39:57 IST" duration-ms="15502" status="PASS">
+    <test started-at="2025-11-10T14:35:30 IST" name="TestChrome" finished-at="2025-11-10T14:40:07 IST" duration-ms="277070">
+      <class name="testCases.JazeeraTC007_Mix_Product_order">
+        <test-method is-config="true" signature="setup(java.lang.String,java.lang.String)[pri:0, instance:testCases.JazeeraTC007_Mix_Product_order@5c2375a9]" started-at="2025-11-10T14:35:30 IST" name="setup" finished-at="2025-11-10T14:35:41 IST" duration-ms="10769" status="PASS">
           <params>
             <param index="0">
               <value>
@@ -23,15 +23,15 @@
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="login()[pri:0, instance:testCases.JazeeraTC01_LogIn_Test@60129b9a]" started-at="2025-10-27T15:39:57 IST" name="login" finished-at="2025-10-27T15:40:42 IST" duration-ms="44302" status="PASS">
+        <test-method signature="orderMixProductsAndPainter()[pri:0, instance:testCases.JazeeraTC007_Mix_Product_order@5c2375a9]" started-at="2025-11-10T14:35:41 IST" name="orderMixProductsAndPainter" finished-at="2025-11-10T14:40:07 IST" duration-ms="266012" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- login -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:testCases.JazeeraTC01_LogIn_Test@60129b9a]" started-at="2025-10-27T15:40:42 IST" name="tearDown" finished-at="2025-10-27T15:40:42 IST" duration-ms="496" status="PASS">
+        </test-method> <!-- orderMixProductsAndPainter -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:testCases.JazeeraTC007_Mix_Product_order@5c2375a9]" started-at="2025-11-10T14:40:07 IST" name="tearDown" finished-at="2025-11-10T14:40:07 IST" duration-ms="1" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- testCases.JazeeraTC01_LogIn_Test -->
+      </class> <!-- testCases.JazeeraTC007_Mix_Product_order -->
     </test> <!-- TestChrome -->
   </suite> <!-- Suite -->
 </testng-results>

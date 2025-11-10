@@ -3,6 +3,11 @@
 /Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/pageObjects/HomePage.java
 /Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/pageObjects/LandingPage.java
 /Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testBase/BaseClass.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC003_Add_Tool_To_Cart.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC004_Order_grouped_product.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC005_Order_Tool_Product.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC006_Order_Painter_Visit.java
+/Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC007_Mix_Product_order.java
 /Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC01_LogIn_Test.java
 /Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/JazeeraTC02_LoginDDT.java
 /Users/swamy/eclipse-workspace/JazeerapaintsV1/src/test/java/testCases/SignUpTest.java

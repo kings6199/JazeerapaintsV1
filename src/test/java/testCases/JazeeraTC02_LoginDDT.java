@@ -15,12 +15,12 @@ public class JazeeraTC02_LoginDDT extends BaseClass{
 	public void verify_loginDTT(String email,String pwd,String exp) {
 	logger.info("******** Starting lognindtt *************");
 	
-	LandingPage lp = new LandingPage(driver);
+	LandingPage lp = new LandingPage(driver,p);
 	lp.EveryoneHomeClick();
 	logger.info("******** clicked on everyone home*************\"");
 	lp.clickAcceptCoockie();
 	logger.info("******** accept cookies clicked*************\"");
-	HomePage hp = new HomePage(driver);
+	HomePage hp = new HomePage(driver,p);
 	
 	hp.clickSignIn();
 	logger.info("******** sign in clicked on menu*************\"");

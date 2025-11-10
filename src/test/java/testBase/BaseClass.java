@@ -117,7 +117,7 @@ public Properties p;
 	}
 	@AfterClass
 	public void tearDown() {
-		driver.quit();
+	//	driver.quit();
 		
 	 }
 	
@@ -140,5 +140,13 @@ public Properties p;
 		return targetFilePath;
 
 	}
+	
+	
+	
+	
+	
+	
+	
+	
 	
 }

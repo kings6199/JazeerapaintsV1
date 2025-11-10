@@ -1,6 +1,7 @@
 package pageObjects;
 
 import java.time.Duration;
+import java.util.Properties;
 
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -14,8 +15,8 @@ public class LandingPage  extends BasePage{
 	JavascriptExecutor js = (JavascriptExecutor) driver;
 
 	
-	public LandingPage(WebDriver driver) {
-		super(driver);
+	public LandingPage(WebDriver driver, Properties p) {
+		super(driver, p);
 		
 	
 	}
