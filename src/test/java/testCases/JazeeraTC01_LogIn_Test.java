@@ -54,7 +54,7 @@ public class JazeeraTC01_LogIn_Test extends BaseClass {
 		hp.clickCheckoutOnCart();
 		hp.clickProceedPayment();
 		hp.selectTabbyPayment();
-		hp.clickPlaceOrder();
+		hp.clickTabbyPlaceOrder();
 		hp.enterTabbyMobileNumber("500000001");
 		hp.clickTabbyNumberContinue();
 		hp.enterTabbyEmail("otp.success@tabby.ai");

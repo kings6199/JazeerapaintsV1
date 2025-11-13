@@ -28,7 +28,7 @@ import org.testng.annotations.Parameters;
 
 public class BaseClass {
 
-public static WebDriver driver;
+public  WebDriver driver;
 public Logger logger; // log4j
 public Properties p;
 	
@@ -42,6 +42,9 @@ public Properties p;
 		FileReader file  = new FileReader("./src/test/resources/config.properties");
 		p=new Properties();
 		p.load(file);
+		p.setProperty("language", System.getProperty("language", p.getProperty("language")));
+		p.setProperty("url", System.getProperty("url", p.getProperty("url")));
+		p.setProperty("paymethod", System.getProperty("paymethod", p.getProperty("paymethod")));
 		
 		logger = LogManager.getLogger(this.getClass());  //log4j
 		

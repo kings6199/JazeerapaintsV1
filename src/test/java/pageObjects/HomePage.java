@@ -156,12 +156,23 @@ public class HomePage extends BasePage {
 	@FindBy(id="tabby_installments")
 	WebElement lnkTabbyPayment;
 	
+	@FindBy(id="tamara_pay_by_instalments_4")
+	WebElement lnkTamaraPayment;
+	
+	
 	@FindBy(xpath="(//span[contains(text(),'Place Order')])[2]")
-	WebElement btnPlaceOrder;
+	WebElement btnTabbyPlaceOrder;
+	
+	@FindBy(xpath="(//span[contains(text(),'Place Order')])[3]")
+	WebElement btnTamaraPlaceOrder;		
 	
 			
 	@FindBy(xpath="(//span[contains(text(),'ادفع الآن')])[2]")
-	WebElement btnPlaceOrderAr;
+	WebElement btnTabbyPlaceOrderAr;
+	
+			@FindBy(xpath="(//span[contains(text(),'ادفع الآن')])[3]")
+			WebElement btnTamaraPlaceOrderAr;		
+			
 	
 	@FindBy(xpath="//input[@placeholder='Phone number']")
 	WebElement txtTabbyNumber;
@@ -184,8 +195,49 @@ public class HomePage extends BasePage {
 	@FindBy(xpath="//input[@type='checkbox']")
 	WebElement ChkTabbyCondition;
 	
+	@FindBy(id ="btn-send-verification-code")
+	WebElement btnTamaraSendCode;
+	@FindBy(className ="hidden-otp-input")
+	WebElement txtTamraOTPTextFeild;
+	@FindBy(className ="mt-9")
+	WebElement tamaraOTP;
+	
+	@FindBy(id ="btn-pay")
+	WebElement btnTamaraPay;
+	@FindBy(id ="input-field-element")
+	WebElement txtTamaraCVV;
+	
+	
+	
+	@FindBy(xpath="//span[normalize-space()='Continue to payment']")
+	WebElement btnTamaraContinuePayment;
+	@FindBy(xpath="//span[normalize-space()='متابعة الدفع']")
+	WebElement btnTamaraContinuePaymentAr;
+	
+	@FindBy(xpath="//button[@class='v-btn v-btn--is-elevated v-btn--has-bg theme--light v-size--x-large primary tamara-base-button mt-7 v-btn--base-rounded']")
+	WebElement btnTamaraconfirmPay;
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	@FindBy(xpath="//strong[@class='order-number']")
 	WebElement orderNumberInThankPage;
+	
+	
+	
 	
 	
 	
@@ -473,6 +525,7 @@ public void clickMenuInterior() {
 		waitForClickable(refbtnProceedPayment);
 		waitFixedDuration(3);
 		refbtnProceedPayment.click();
+		waitFixedDuration(3);
 	
 	}
 	
@@ -484,10 +537,26 @@ public void clickMenuInterior() {
 		waitFixedDuration(3);
 		
 	}
+public void selectTamaraPayment() {
+		
+		waitFixedDuration(7);
+		lnkTamaraPayment.click();
+		waitFixedDuration(3);
+		
+	}
 	
-public void clickPlaceOrder() {
+public void clickTabbyPlaceOrder() {
 	
-	WebElement refbtnPlaceOrder = selectLangElement(btnPlaceOrder, btnPlaceOrderAr);
+	WebElement refbtnPlaceOrder = selectLangElement(btnTabbyPlaceOrder, btnTabbyPlaceOrderAr);
+		
+		waitFixedDuration(3);
+		refbtnPlaceOrder.click();
+		waitFixedDuration(5);
+		
+	}
+public void clickTamaraPlaceOrder() {
+	
+	WebElement refbtnPlaceOrder = selectLangElement(btnTamaraPlaceOrder, btnTamaraPlaceOrderAr);
 		
 		waitFixedDuration(3);
 		refbtnPlaceOrder.click();
@@ -509,10 +578,36 @@ public void clickPlaceOrder() {
 	public void clickTabbyNumberContinue() {
 		waitFixedDuration(3);
 		btnTabbyNumberContinue.click();
+		waitFixedDuration(3);	
+		
+	}
+	
+	public void clickTamaraSendCode() {
+		
+		waitFixedDuration(7);
+		waitForClickable(btnTamaraSendCode);
+		System.out.println(btnTamaraSendCode.getText());
+		btnTamaraSendCode.click();
+		waitFixedDuration(5);	
+		
+	}
+	
+	public void clickTamaraOTPTextFeild() {
 		waitFixedDuration(3);
+		txtTamraOTPTextFeild.click();
+			
 		
 		
 	}
+	public String getTamaraOTP() {
+		
+		return  tamaraOTP.getText().replaceAll("\\D+", "");
+	}
+	
+	
+	
+	
+	
 	public void enterTabbyEmail(String email) {
 		WebElement reftxtTabbyEmail = selectLangElement(txtTabbyEmail, txtTabbyEmailAr);
 		waitFixedDuration(3);
@@ -535,6 +630,7 @@ public void clickPlaceOrder() {
 		txtTabbyOTP.sendKeys(otp);
 		
 		
+		
 		}
 	public void clickTabbyCheckbox() {
 			waitFixedDuration(3);
@@ -542,12 +638,67 @@ public void clickPlaceOrder() {
 					
 			
 		}
-	public void showOrderNumberOnThankPage() {
+	public String showOrderNumberOnThankPage() {
 		
 		waitFixedDuration(3);
 		
-		System.out.println(orderNumberInThankPage.getText());
+		return orderNumberInThankPage.getText();
 	}
+	
+	
+	public void enterTamaraOTP() {
+		waitFixedDuration(3);
+		txtTamraOTPTextFeild.click();
+		waitFixedDuration(3);
+		txtTamraOTPTextFeild.sendKeys(getTamaraOTP());
+		waitForClickable(btnTamaraSendCode);
+				
+		
+	}
+	public void clickTamaraContinuePay() {
+		
+		WebElement refvar = selectLangElement(btnTamaraContinuePayment, btnTamaraContinuePaymentAr);
+		
+		waitFixedDuration(3);
+		waitForClickable(refvar);
+		
+		refvar.click();
+				
+		
+	}
+	
+	
+	public void clickTamaraPay() {
+		waitFixedDuration(3);
+		btnTamaraPay.click();
+				
+		
+	}
+	
+	public void enterTamaraCVV() {
+		waitFixedDuration(3);
+		txtTamaraCVV.click();
+		waitFixedDuration(3);
+		txtTamaraCVV.sendKeys("100");
+				
+		
+	}
+	
+	public void clickTamaraPayConfirm() {
+		waitFixedDuration(3);
+		waitForClickable(btnTamaraconfirmPay);
+		btnTamaraconfirmPay.click();
+		waitFixedDuration(25);
+		
+		//waitForClickable(orderNumberInThankPage);
+		
+	}
+	
+	
+	
+	
+	
+	
 	
 	public void clickPainterOnHomePage() {
 		WebElement refvar = selectLangElement(painterlinkInBlock, painterlinkInBlockAr);
@@ -596,6 +747,79 @@ public void clickPlaceOrder() {
 		btnPainterFormContinue.click();
 		
 	}
+	public void makePayment() {
+        String payMethod = System.getProperty("paymethod", p.getProperty("paymethod")).trim().toUpperCase();
+       // logger.info("Selected Pay Method: " + payMethod);
+
+        switch (payMethod) {
+            case "TABBY":
+                tabbyPayment();
+                break;
+
+            case "TAMARA":
+                tamaraPayment();
+                break;
+
+            case "CARD":
+                cardPayment();
+                break;
+
+            default:
+                throw new IllegalArgumentException("Unsupported paymethod: " + payMethod);
+        }
+    }
+	
+	private void tabbyPayment() {
+       // logger.info("Executing Tabby Payment Flow...");
+        selectTabbyPayment();
+        clickTabbyPlaceOrder();
+        enterTabbyMobileNumber("500000001");
+        clickTabbyNumberContinue();
+        enterTabbyEmail("otp.success@tabby.ai");
+        clickTabbyNumberContinue(); // same button for both email and number on tabby
+        enterTabbyOTP("8888");
+        clickTabbyCheckbox();
+        clickTabbyNumberContinue();
+        clickTabbyNumberContinue();
+      //  logger.info("Tabby Payment completed successfully");
+    }
+	private void tamaraPayment() {
+//	    logger.info("Executing Tamara Payment Flow...");
+	    try {
+        selectTamaraPayment();
+    clickTamaraPlaceOrder();
+    clickTamaraSendCode();
+    clickTamaraOTPTextFeild();
+    enterTamaraOTP();
+    clickTamaraContinuePay();
+    clickTamaraPay();
+    enterTamaraCVV();
+    clickTamaraPayConfirm();
+//	        enterTamaraOTP("000000");
+//	        clickTamaraConfirm();
+//	        logger.info("Tamara Payment completed successfully");
+	    } catch (Exception e) {
+   //     logger.error("Tamara Payment failed: " + e.getMessage());
+        throw e;
+	    }
+	}
+
+	private void cardPayment() {
+//	    logger.info("Executing Card Payment Flow...");
+//	    try {
+//	        selectCardPayment();
+//	        clickPlaceOrder();
+//	        enterCardNumber("4111111111111111");
+//	        enterCardExpiry("12/28");
+//	        enterCardCVV("123");
+//	        clickCardPayNow();
+//	        logger.info("Card Payment completed successfully");
+//	    } catch (Exception e) {
+//	        logger.error("Card Payment failed: " + e.getMessage());
+//	        throw e;
+//	    }
+	}
+	
 	
 	
 	

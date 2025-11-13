@@ -1,7 +1,11 @@
 package testCases;
 
+import org.openqa.selenium.By;
+import org.openqa.selenium.WindowType;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import pageObjects.AdminPage;
 import pageObjects.HomePage;
 import pageObjects.LandingPage;
 import testBase.BaseClass;
@@ -52,24 +56,34 @@ public void orderToolProduct() {
 		hp.clickMenuViewCart();
 		hp.clickCheckoutOnCart();
 		hp.clickProceedPayment();
-		hp.selectTabbyPayment();
-		hp.clickPlaceOrder();
-		hp.enterTabbyMobileNumber("500000001");
-		hp.clickTabbyNumberContinue();
-		hp.enterTabbyEmail("otp.success@tabby.ai");
-		hp.clickTabbyNumberContinue(); // same button for both email and number on tabby
-		hp.enterTabbyOTP("8888");
-		hp.clickTabbyCheckbox();
-		hp.clickTabbyNumberContinue();
-		hp.clickTabbyNumberContinue();
-		hp.showOrderNumberOnThankPage();
-	
+
+		
+		hp.makePayment();
+		String orderNumber = hp.showOrderNumberOnThankPage();
+		
+		driver.switchTo().newWindow(WindowType.TAB);
+        driver.get("https://mcstaging.jazeerapaints.com/admin/sales/order/");
+        AdminPage ap = new AdminPage(driver, p);
+        ap.adminLogin("mburra@jazeeratech.in", "T@st6199");
+       ap.closePopupIfVisible();
+       // ap.openOrder(orderNumber);;
+        ap.openOrder();
+     // Step 4: Get details
+        String orderStatus = ap.getOrderStatus();
+        String syncToOto = ap.getSyncToOto();
+
+        // Step 5: Assertions
+        System.out.println("Order Status: " + orderStatus);
+        System.out.println("Sync To OTO: " + syncToOto);
+        
+        Assert.assertEquals(orderStatus, "Processing", "Order should be in Processing state");
+        Assert.assertEquals(syncToOto, "Yes", "Order should be synced to OTO");
 		
 		}
 		catch(Exception e) {
 			
 		}
-		logger.info("******** JazeeraTC01_LogIn_Test  Completed*************\"");
+		logger.info("******** JazeeraTC01__Test  Completed*************\"");
 		
 		
 	}
